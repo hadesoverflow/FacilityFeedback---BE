@@ -1,0 +1,6 @@
+@FacilityFeedback_HostAddress = http://localhost:5019
+
+GET {{FacilityFeedback_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

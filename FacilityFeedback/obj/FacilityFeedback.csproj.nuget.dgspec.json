@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\FacilityFeedback\\FacilityFeedback.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Repository\\Facility Feedback.Repository.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Repository\\Facility Feedback.Repository.csproj",
+        "projectName": "Facility Feedback.Repository",
+        "projectPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Repository\\Facility Feedback.Repository.csproj",
+        "packagesPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Repository\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.200"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Data.SqlClient": {
+              "target": "Package",
+              "version": "[5.2.2, )"
+            },
+            "Microsoft.Extensions.Configuration.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.200/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Service\\Facility Feedback.Service.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Service\\Facility Feedback.Service.csproj",
+        "projectName": "Facility Feedback.Service",
+        "projectPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Service\\Facility Feedback.Service.csproj",
+        "packagesPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Service\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Repository\\Facility Feedback.Repository.csproj": {
+                "projectPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Repository\\Facility Feedback.Repository.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.200"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.200/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\FacilityFeedback\\FacilityFeedback.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\FacilityFeedback\\FacilityFeedback.csproj",
+        "projectName": "FacilityFeedback",
+        "projectPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\FacilityFeedback\\FacilityFeedback.csproj",
+        "packagesPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\FacilityFeedback\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Service\\Facility Feedback.Service.csproj": {
+                "projectPath": "C:\\Users\\ADMIN.DESKTOP-D8VRNFP\\Desktop\\PRN232\\FacilityFeedback - BE\\Facility Feedback.Service\\Facility Feedback.Service.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.200"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Data.SqlClient": {
+              "target": "Package",
+              "version": "[5.2.2, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.6.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.200/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\bin\Debug\net8.0\Facility Feedback.Service.deps.json
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\bin\Debug\net8.0\Facility Feedback.Service.dll
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\bin\Debug\net8.0\Facility Feedback.Service.pdb
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\bin\Debug\net8.0\Facility Feedback.Repository.dll
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\bin\Debug\net8.0\Facility Feedback.Repository.pdb
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\obj\Debug\net8.0\Facility Feedback.Service.csproj.AssemblyReference.cache
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\obj\Debug\net8.0\Facility Feedback.Service.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\obj\Debug\net8.0\Facility Feedback.Service.AssemblyInfoInputs.cache
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\obj\Debug\net8.0\Facility Feedback.Service.AssemblyInfo.cs
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\obj\Debug\net8.0\Facility Feedback.Service.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\obj\Debug\net8.0\Facility.650FAEBF.Up2Date
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\obj\Debug\net8.0\Facility Feedback.Service.dll
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\obj\Debug\net8.0\refint\Facility Feedback.Service.dll
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\obj\Debug\net8.0\Facility Feedback.Service.pdb
+C:\Users\ADMIN.DESKTOP-D8VRNFP\Desktop\PRN232\FacilityFeedback - BE\Facility Feedback.Service\obj\Debug\net8.0\ref\Facility Feedback.Service.dll

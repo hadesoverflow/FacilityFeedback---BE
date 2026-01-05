@@ -1,0 +1,239 @@
+using Facility_Feedback.Repository.Interfaces;
+using Facility_Feedback.Repository.Models;
+using Facility_Feedback.Repository.Data;
+using Facility_Feedback.Service.Interfaces;
+
+namespace Facility_Feedback.Service;
+
+public class UserService(IUserRepository userRepository) : IUserService
+{
+    private readonly IUserRepository _userRepository = userRepository;
+
+    public IEnumerable<User> GetAll() => _userRepository.GetAll();
+
+    public User? GetById(string id) => _userRepository.GetById(id);
+
+    public User? UpdateDepartment(string id, string? departmentId) => _userRepository.UpdateDepartment(id, departmentId);
+
+    public User Create(string email, string passwordHash, string fullName, UserRole role, string? departmentId)
+        => _userRepository.Create(email, passwordHash, fullName, role, departmentId);
+
+    public User? Update(string id, string email, string fullName, UserRole role, string? departmentId)
+        => _userRepository.Update(id, email, fullName, role, departmentId);
+
+    public bool Delete(string id) => _userRepository.Delete(id);
+}
+
+public class DepartmentService(IDepartmentRepository departmentRepository) : IDepartmentService
+{
+    private readonly IDepartmentRepository _departmentRepository = departmentRepository;
+
+    public IEnumerable<Department> GetAll() => _departmentRepository.GetAll();
+
+    public Department? GetById(string id) => _departmentRepository.GetById(id);
+
+    public Department Create(string name, string code, string? description, string? managerId)
+        => _departmentRepository.Create(name, code, description, managerId);
+
+    public Department? Update(string id, string name, string code, string? description, string? managerId)
+        => _departmentRepository.Update(id, name, code, description, managerId);
+
+    public bool Delete(string id) => _departmentRepository.Delete(id);
+}
+
+public class CategoryService(ICategoryRepository categoryRepository) : ICategoryService
+{
+    private readonly ICategoryRepository _categoryRepository = categoryRepository;
+
+    public IEnumerable<FeedbackCategory> GetAll() => _categoryRepository.GetAll();
+
+    public FeedbackCategory? GetById(string id) => _categoryRepository.GetById(id);
+
+    public FeedbackCategory? Update(string id, string name, string code, string? description, string? departmentId, int slaResponseHours, int slaResolutionHours, string defaultPriority, bool isActive)
+        => _categoryRepository.Update(id, name, code, description, departmentId, slaResponseHours, slaResolutionHours, defaultPriority, isActive);
+
+    public FeedbackCategory Create(string name, string code, string? description, string? departmentId, int slaResponseHours, int slaResolutionHours, string defaultPriority, bool isActive)
+        => _categoryRepository.Create(name, code, description, departmentId, slaResponseHours, slaResolutionHours, defaultPriority, isActive);
+
+    public bool Delete(string id) => _categoryRepository.Delete(id);
+}
+
+public class RoomService(IRoomRepository roomRepository) : IRoomService
+{
+    private readonly IRoomRepository _roomRepository = roomRepository;
+
+    public IEnumerable<Room> GetAll() => _roomRepository.GetAll();
+
+    public Room? GetById(string id) => _roomRepository.GetById(id);
+
+    public Room? Create(Room room) => _roomRepository.Create(room);
+
+    public Room? Update(string id, Room room) => _roomRepository.Update(id, room);
+
+    public bool Delete(string id) => _roomRepository.Delete(id);
+}
+
+public class TicketService(ITicketRepository ticketRepository, ICommentRepository commentRepository, IHistoryRepository historyRepository, ICategoryRepository categoryRepository, FacilityFeedbackDbContext store) : ITicketService
+{
+    private readonly ITicketRepository _ticketRepository = ticketRepository;
+    private readonly ICommentRepository _commentRepository = commentRepository;
+    private readonly IHistoryRepository _historyRepository = historyRepository;
+    private readonly ICategoryRepository _categoryRepository = categoryRepository;
+    private readonly FacilityFeedbackDbContext _store = store;
+
+    public IEnumerable<Ticket> GetAll(string? status, string? departmentId, string? reporterId, string? assigneeId)
+    {
+        return _ticketRepository.GetAll(status, departmentId, reporterId, assigneeId);
+    }
+
+    public Ticket? GetById(string id) => _ticketRepository.GetById(id);
+
+    public Ticket Create(string title, string description, string categoryId, string departmentId, string reporterId, TicketPriority priority, string? assigneeId, string? location, List<string>? attachments)
+    {
+        // Get category for SLA calculation from repository
+        var category = _categoryRepository.GetById(categoryId);
+        var now = DateTime.UtcNow;
+
+        System.Diagnostics.Debug.WriteLine($"=== TicketService.Create: priority parameter = {priority} ===");
+
+        var ticket = new Ticket
+        {
+            Id = "0", // Will be set by database
+            TicketNumber = "", // Will be generated by repository
+            Title = title,
+            Description = description,
+            CategoryId = categoryId,
+            DepartmentId = departmentId,
+            Status = TicketStatus.Open,
+            Priority = priority,
+            ReporterId = reporterId,
+            AssigneeId = assigneeId,
+            Location = location,
+            AttachmentUrls = attachments,
+            SlaResponseDue = category != null ? now.AddHours(category.SlaResponseHours) : now.AddHours(4),
+            SlaResolutionDue = category != null ? now.AddHours(category.SlaResolutionHours) : now.AddHours(24),
+            IsSlaResponseBreached = false,
+            IsSlaResolutionBreached = false,
+            CreatedAt = now,
+            UpdatedAt = now,
+        };
+
+        return _ticketRepository.Add(ticket);
+    }
+
+    public Ticket? UpdateStatus(string id, TicketStatus status, string? assigneeId)
+        => _ticketRepository.UpdateStatus(id, status, assigneeId);
+
+    public Ticket? Assign(string id, string assigneeId)
+        => _ticketRepository.Assign(id, assigneeId);
+
+    public IEnumerable<TicketHistory> GetHistory(string id)
+        => _historyRepository.GetByTicketId(id);
+
+    public IEnumerable<TicketComment> GetComments(string ticketId)
+        => _ticketRepository.GetComments(ticketId);
+
+    public TicketComment? AddComment(string ticketId, string userId, string content, bool isInternal)
+        => _ticketRepository.AddComment(ticketId, userId, content, isInternal);
+}
+
+public class StatsService(FacilityFeedbackDbContext store) : IStatsService
+{
+    private readonly FacilityFeedbackDbContext _store = store;
+
+    public SlaReport GetSlaReport()
+    {
+        var tickets = _store.Tickets;
+        var total = tickets.Count;
+        var resolvedWithinSla = tickets.Count(t => 
+            (t.Status == TicketStatus.Resolved || t.Status == TicketStatus.Closed) && 
+            !t.IsSlaResolutionBreached);
+
+        return new SlaReport
+        {
+            TotalTickets = total,
+            ResolvedWithinSla = resolvedWithinSla,
+        };
+    }
+
+    public IEnumerable<object> GetDepartmentStats()
+    {
+        // This would need to query database through repository
+        // For now, return empty list - should be implemented through repository
+        return new List<object>();
+    }
+}
+
+public class NotificationService(INotificationRepository notificationRepository) : INotificationService
+{
+    private readonly INotificationRepository _notificationRepository = notificationRepository;
+
+    public IEnumerable<Notification> GetByUserId(string userId, bool? isRead = null)
+        => _notificationRepository.GetByUserId(userId, isRead);
+
+    public Notification? GetById(string id)
+        => _notificationRepository.GetById(id);
+
+    public Notification Create(Notification notification)
+        => _notificationRepository.Create(notification);
+
+    public Notification? MarkAsRead(string id)
+        => _notificationRepository.MarkAsRead(id);
+
+    public int GetUnreadCount(string userId)
+        => _notificationRepository.GetUnreadCount(userId);
+
+    public bool Delete(string id)
+        => _notificationRepository.Delete(id);
+}
+
+public class MessageService(IMessageRepository messageRepository) : IMessageService
+{
+    private readonly IMessageRepository _messageRepository = messageRepository;
+
+    public IEnumerable<Message> GetByTicketId(string ticketId)
+        => _messageRepository.GetByTicketId(ticketId);
+
+    public IEnumerable<Message> GetByTicketIdAndUsers(string ticketId, string userId1, string userId2)
+        => _messageRepository.GetByTicketIdAndUsers(ticketId, userId1, userId2);
+
+    public IEnumerable<Message> GetByUserId(string userId)
+        => _messageRepository.GetByUserId(userId);
+
+    public IEnumerable<Message> GetDirectConversation(string userId1, string userId2)
+        => _messageRepository.GetDirectConversation(userId1, userId2);
+
+    public Message Create(string? ticketId, string senderId, string receiverId, string content)
+    {
+        var message = new Message
+        {
+            TicketId = ticketId,
+            SenderId = senderId,
+            ReceiverId = receiverId,
+            Content = content,
+            IsRead = false,
+            CreatedAt = DateTime.UtcNow,
+        };
+        return _messageRepository.Create(message);
+    }
+
+    public Message? MarkAsRead(string id)
+        => _messageRepository.MarkAsRead(id);
+
+    public int GetUnreadCount(string userId, string? ticketId = null)
+        => _messageRepository.GetUnreadCount(userId, ticketId);
+}
+
+public class ShiftService(IShiftRepository shiftRepository) : IShiftService
+{
+    private readonly IShiftRepository _shiftRepository = shiftRepository;
+
+    public IEnumerable<Shift> GetAll() => _shiftRepository.GetAll();
+    public IEnumerable<Shift> GetByDate(DateTime date) => _shiftRepository.GetByDate(date);
+    public IEnumerable<Shift> GetByStaffUserId(string staffUserId) => _shiftRepository.GetByStaffUserId(staffUserId);
+    public IEnumerable<Shift> GetByDepartmentId(string departmentId) => _shiftRepository.GetByDepartmentId(departmentId);
+    public Shift? GetById(string id) => _shiftRepository.GetById(id);
+    public Shift? Create(Shift shift) => _shiftRepository.Create(shift);
+    public Shift? Update(string id, Shift shift) => _shiftRepository.Update(id, shift);
+    public bool Delete(string id) => _shiftRepository.Delete(id);
+}
