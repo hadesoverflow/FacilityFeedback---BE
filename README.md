@@ -97,11 +97,3 @@ Backend (BE) là **RESTful API** cho hệ thống quản lý phản ánh CSVC/He
 - 📊 Có endpoints phục vụ thống kê & báo cáo
 
 ---
-
-## 🚧 Gợi ý nâng cấp (nếu triển khai thật)
-- 🪪 JWT Authentication + `[Authorize]` theo role
-- 🔐 Hash mật khẩu (BCrypt) thay vì plain text
-- ⏰ Background job cập nhật SLA breach tự động theo thời gian
-- 📄 Chuẩn hoá DTO giữa FE/BE (tránh mismatch PascalCase/snake_case)
-- 📚 Pagination + sorting cho tickets/messages khi dữ liệu lớn
-```
